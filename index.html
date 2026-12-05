@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overruled? A Rough, Open Signal for Supreme Court Cases (Not a Citator)</title>
+<meta name="description" content="Later opinions that say a Supreme Court case was overruled, abrogated or limited, found in the words around each citation, with every flag's evidence shown. Not a citator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* House style of William Neely's site (as in "Sleeping Beauties" and "The Great Dissents"): black, carmine and warm grays on white.
+   TYPE Libre Baskerville for titles and case names, Source Sans 3 for text, IBM Plex Mono for citations and counts */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--soft:#2b2b2b;--mute:#4a4a4a;--faint:#8a8a87;--rule:#e3e2de;--wash:#f4f3f0;--slate:#5c5c59;--slate2:#c4c3bf;--slate3:#dddcd8;--red:#960018;--redk:#6e0012;--redw:#f8e6e9;
+  --serif:"Libre Baskerville",Georgia,"Times New Roman",serif;--sans:"Source Sans 3","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--soft);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.15;margin:0 0 12px;text-wrap:balance;max-width:17em}
+h2{font-size:clamp(24px,2.8vw,32px);line-height:1.2;margin:0 0 10px;text-wrap:balance}
+h3{font-size:20px;margin:0 0 6px;line-height:1.3}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:var(--redk)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.rule{border-top:1px solid var(--rule)}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);border-top:4px solid var(--red)}
+nav .wrap{display:flex;gap:4px 26px;flex-wrap:wrap;padding:12px max(5vw,16px);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+nav a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{color:var(--red);border-color:var(--red);outline:none}
+nav a[aria-current=true]{color:var(--red);border-color:var(--red)}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;border-top:3px double var(--ink)}
+.figs .fig1:first-child{grid-column:1/-1;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.fig1{min-width:0}.fig1 b{overflow-wrap:anywhere}
+.fig1{padding:10px 12px 0 0}
+.fig1 b{display:block;font:700 clamp(30px,3.6vw,44px)/1 var(--serif);color:var(--ink)}
+.fig1 b.red{color:var(--red)}
+.fig1 span{font-size:13px;color:var(--mute);display:block;margin-top:6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:10px 0 0}
+.key i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px;border-radius:50%}
+.k-dot{background:var(--ink)}.k-open{border:2px solid var(--ink)}.k-over{background:var(--ink);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--red)}
+.k-rule{width:3px!important;border-radius:0!important;background:var(--red)}
+.cite{font:13px var(--mono);color:var(--faint)}
+.interp{border-left:3px solid var(--red);padding:2px 0 2px 14px;margin:12px 0}
+.tag{display:inline-block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);border:1px solid currentColor;padding:2px 7px;margin-bottom:8px}
+.interp p{font:15px/1.6 var(--serif);color:var(--soft)}
+/* charts */
+svg.ch{display:block;width:100%;height:auto;overflow:visible;font-family:var(--sans)}
+svg.ch .ax{stroke:var(--ink);stroke-width:1}
+svg.ch .grid{stroke:var(--rule);stroke-width:1}
+svg.ch text{fill:var(--mute);font-size:12px}
+svg.ch .dr{stroke:var(--red);stroke-width:2}
+svg.ch text.drl{fill:var(--red);font-weight:700}
+svg.ch .dot{fill:var(--ink)}
+svg.ch .dot.self{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+svg.ch .ring{fill:none;stroke:var(--red);stroke-width:2}
+svg.ch .gap{stroke:var(--faint);stroke-width:1.5;stroke-dasharray:4 4}
+svg.ch .bar{fill:var(--slate2)}
+svg.ch .sc{fill:var(--ink);fill-opacity:.55;stroke:#fff;stroke-width:.8}
+svg.ch .sc.top{fill:var(--red);fill-opacity:.9}
+svg.ch .hit:hover{stroke:var(--red);stroke-width:2}
+svg.ch text.lab{fill:var(--ink);font-size:11.5px}
+/* controls */
+.picker{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:18px 0 14px}
+.picker label{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+input[type=search],select{font:16px var(--sans);padding:9px 12px;border:1px solid var(--rule);border-radius:2px;background:var(--bg);color:var(--ink);min-height:44px;max-width:100%}
+input[type=search]{width:min(100%,300px)}
+input[type=search]:hover,select:hover{border-color:var(--ink)}
+select:disabled{color:var(--mute);background:var(--wash)}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:2px;flex-wrap:wrap}
+.seg button{font:600 13px var(--sans);letter-spacing:.04em;min-height:40px;padding:6px 14px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip{font:600 13px var(--sans);letter-spacing:.06em;min-height:44px;padding:8px 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:2px}
+.chip:hover{border-color:var(--ink)}
+.picker label:has(input[type=checkbox]){display:flex;align-items:center;gap:6px;min-height:44px;color:var(--ink);font-size:14px;font-weight:400;letter-spacing:0;text-transform:none}
+input[type=checkbox]{accent-color:var(--red)}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+.t th{font-weight:700;text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);padding:8px 10px 8px 0;border-bottom:1px solid var(--ink);white-space:nowrap;vertical-align:bottom}
+.t td{padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.t td.r{font-family:var(--mono);font-size:13px}
+.t td.r,.t th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t tbody tr.row{cursor:pointer}
+.t tbody tr.row:hover td,.t tbody tr.row[aria-expanded=true] td{background:var(--wash)}
+.t .nm{font-family:var(--serif);font-size:15px}
+.t .nm i{font-style:italic}
+.t td.more{padding:4px 0 22px;background:var(--wash)}
+.sortable th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;min-height:28px;letter-spacing:inherit;text-transform:inherit}
+.sortable th button::after{content:"";display:inline-block;width:1em;color:var(--red)}
+.sortable th[aria-sort=ascending] button::after{content:" ▲"}
+.sortable th[aria-sort=descending] button::after{content:" ▼"}
+.badge{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border:1px solid currentColor;white-space:nowrap;color:var(--mute);display:inline-block;margin:2px 4px 0 0}
+.badge.red{color:var(--red)}
+.morebtn{margin-top:12px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.cl{list-style:none;margin:0;padding:0 14px}
+.cl li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.cl li:last-child{border-bottom:0}
+.cl .y{font:500 13px var(--mono);color:var(--ink)}
+.cl .cn{font-family:var(--serif);font-weight:700;color:var(--ink)}
+.cl q{display:block;font:14px/1.55 var(--serif);color:var(--mute);margin-top:4px;quotes:none}
+.cl q mark{background:var(--redw);color:var(--ink);padding:0 2px}
+.cl li.self{opacity:.75}
+.feat{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px 40px;align-items:start}
+.feathead{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:4px}
+.feathead h3{font-size:24px;margin:0}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:6px 0 12px;border-top:3px double var(--ink);padding-top:12px}
+.kv b{font:700 24px/1.1 var(--serif);color:var(--ink);display:block}
+.kv span{font-size:13px;color:var(--mute)}
+.listbox{max-height:520px;overflow-y:auto;border-top:3px double var(--ink);margin-top:14px}
+.ov{list-style:none;margin:0;padding:0;border-top:3px double var(--ink)}
+.ov li{padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.ov i{font-family:var(--serif)}
+.ov button{all:unset;cursor:pointer;color:var(--red);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.ov button:focus-visible{outline:2px solid var(--red)}
+.use-relies{color:var(--ink)}.use-neutral{color:var(--slate)}.use-rejects{color:var(--red);font-weight:700}
+.guide p{max-width:64ch}
+footer{font-size:13px;color:var(--mute)}
+.loading{color:var(--mute);font-size:14px}
+@media(max-width:900px){.feat,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .wrap{flex-wrap:nowrap;white-space:nowrap;gap:20px;font-size:12px;overflow-x:auto;scrollbar-width:none}nav a{flex:none}.fig1 b{font-size:28px}table.t{font-size:13px}.hide-s{display:none}}
+/* Embedded in another page (WordPress iframe): the host page scrolls, so no inner scrollbar and no sticky nav */
+html.embed,html.embed body{overflow:hidden}html.embed nav{position:relative;will-change:transform}
+.warn{border-left:3px solid var(--red);padding:4px 0 4px 12px;color:var(--ink);background:var(--redw)}
+.combo{position:relative;display:inline-flex;width:min(100%,480px)}
+.combo input[type=search]{flex:1;min-width:0;width:auto;border-top-right-radius:0;border-bottom-right-radius:0}
+.combo .browse{flex:none;font:14px var(--sans);min-height:44px;padding:0 14px;border:1px solid var(--rule);border-left:0;background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0 2px 2px 0;display:flex;align-items:center;gap:6px}
+.combo .browse:hover,.combo .browse[aria-expanded=true]{border-color:var(--ink);background:var(--redw)}
+.combo .browse .car{font-size:11px;transition:transform .15s}.combo .browse[aria-expanded=true] .car{transform:rotate(180deg)}
+.hits{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 2px);max-height:min(60vh,380px);overflow-y:auto;background:var(--bg);border:1px solid var(--ink);border-radius:2px;box-shadow:0 6px 18px rgba(0,0,0,.12);padding:4px 0;margin:0}
+.hits[hidden]{display:none}
+.hit{display:block;width:100%;font:14px var(--sans);min-height:40px;padding:7px 12px;border:0;border-bottom:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.hit:last-child{border-bottom:0}
+.hit:hover,.hit[aria-selected=true]{background:var(--redw)}.hit i{font-family:var(--serif)}.hit span{display:block;font:12px var(--mono);color:var(--faint);margin-top:2px}
+.hits .none{padding:8px 12px;margin:0}
+.caseclose{margin-left:auto;font:13px var(--sans);min-height:36px;padding:4px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:2px}
+.caseclose:hover{border-color:var(--ink)}
+details.flags>summary{cursor:pointer;font:600 14px var(--sans);min-height:40px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+details.flags>summary:hover{color:var(--red)}
+details.flags>summary::-webkit-details-marker{display:none}
+details.flags>summary::before{content:'▸';font-size:12px;width:12px;color:var(--red)}
+details.flags[open]>summary::before{content:'▾'}
+details.flags>summary .when{font-weight:400;color:var(--faint)}
+details.flags[open]>summary .when-closed,details.flags:not([open])>summary .when-open{display:none}
+.casehead{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-top:10px}
+.casehead h3{font-size:24px;margin:0}
+.cl a{color:var(--ink);text-decoration-color:var(--slate2)}
+</style>
+
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+<a href="#reading">How to read this</a><a href="#evaluation">How well it works</a><a href="#lookup">Look up a case</a><a href="#recent">Recently flagged</a><a href="#method">Method</a>
+</div></nav>
+
+<header class="band"><div class="wrap">
+<div class="top">
+<div>
+<h1>Overruled? An open, rough signal for Supreme Court cases</h1>
+<p class="mute">For every Supreme Court decision, this page lists the later opinions, in any court, whose words say the case was overruled, abrogated or limited. Every flag shows the passage it came from.</p>
+<p class="warn"><b>This is not a citator.</b> “No flags” does <b>not</b> mean a case is still good law. A flag does not mean it is bad law. Check any case you rely on in a citator, and read the opinions.</p>
+</div>
+<div class="figs" aria-label="Key figures">
+<div class="fig1"><b id="fCites">–</b><span>citations of Supreme Court cases read</span></div>
+<div class="fig1"><b id="fStrong">–</b><span>cases with a strong negative flag</span></div>
+<div class="fig1"><b id="fPrec" class="red">–</b><span>of hand-checked flags correct</span></div>
+</div>
+</div>
+</div></header>
+
+<section class="band rule guide" id="reading"><div class="wrap">
+<h2>How to read this page</h2>
+<div class="cols">
+<div>
+<h3>What a flag is</h3>
+<p>A flag means that a later opinion, in the sentence where it cites the case, uses words of negative treatment about that case:</p>
+<ul>
+<li><span class="badge red">strong</span> overruled, abrogated, disapproved, repudiated, “no longer good law”;</li>
+<li><span class="badge">limiting</span> superseded by statute, limited to its facts, called into doubt, questioned, declined to follow.</li>
+</ul>
+<p>The words must be tied to the citation itself. That means “<i>Walton v. Arizona</i>, 497 U.S. 639 (1990), overruled by <i>Ring</i>…” or “(overruling <i>Booth v. Maryland</i>, 482 U.S. 496)”. A nearby “the objection was overruled” does not count.</p>
+<p><b>“On other grounds”</b> is marked on each flag. A case “overruled on other grounds” has lost part of its holding, often not the part you care about.</p>
+</div>
+<div>
+<h3>What it cannot tell you</h3>
+<ul>
+<li><b>No flag is not a clean bill of health.</b> A case can be overruled without any later opinion saying so near a citation. It can be undermined without anyone using these words. And it may be cited only in forms this tool cannot read, such as <i>id.</i> or <i>supra</i>.</li>
+<li><b>A flag is a claim, not a ruling.</b> Some flags report a party’s argument or a dissent’s view. The citing court and opinion type are shown so you can judge.</li>
+<li><b>Only Supreme Court cases are covered as the cited case,</b> cited by any court in CourtListener’s collection.</li>
+</ul>
+<p>The counts and passages come from the data. The wording rules are the author’s, described under Method.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band rule" id="evaluation"><div class="wrap">
+<h2>How well it works</h2>
+<div class="cols">
+<div>
+<h3>Precision: are the flags right?</h3>
+<p id="precText" class="mute">A random sample of flags, read by hand.</p>
+<div class="scroll"><table class="t" id="precT"><thead><tr><th>Kind of flag</th><th class="r">Checked</th><th class="r">Correct</th></tr></thead><tbody></tbody></table></div>
+</div>
+<div>
+<h3>Recall: does it find known overrulings?</h3>
+<div id="recallBox"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band rule" id="lookup"><div class="wrap">
+<h2>Look up a case</h2>
+<p class="mute">Search the <span id="nFlagged">–</span> Supreme Court cases with at least one flag, by name, cite or year. A case not listed has no flags; that does not mean it is good law.</p>
+<div class="picker" role="search">
+<label for="q">Search</label>
+<span class="combo"><input id="q" type="search" placeholder="e.g. Roe v. Wade, 410 U.S. 113, or 1973" autocomplete="off"
+  role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hits">
+<button class="browse" id="browse" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="hits">All cases <span class="car" aria-hidden="true">▾</span></button>
+<div class="hits" id="hits" role="listbox" aria-label="Matching cases" hidden></div></span>
+<label><input type="checkbox" id="onlyStrong" checked> only cases with a strong flag</label>
+</div>
+<p class="small mute" id="hitNote" aria-live="polite"></p>
+<div id="case"></div>
+</div></section>
+
+<section class="band rule" id="recent"><div class="wrap">
+<h2>Most flagged, and recently flagged</h2>
+<div class="cols">
+<div>
+<h3>Most flagged</h3>
+<p class="small mute">Cases ranked by the number of distinct later opinions with a strong flag (excluding “on other grounds”).</p>
+<ul class="ov" id="topList"></ul>
+</div>
+<div>
+<h3>First strong flag in the last three years</h3>
+<p class="small mute">Cases that no opinion flagged as overruled or abrogated before <span id="recentFrom">–</span>.</p>
+<ul class="ov" id="recentList"></ul>
+</div>
+</div>
+</div></section>
+
+<section class="band rule" id="method"><div class="wrap">
+<h2>Method, and where it stops</h2>
+<div class="cols">
+<div>
+<p><b>Cases.</b> The 28,850 Supreme Court decisions (1791–2025) that link to the Supreme Court Database, with every reporter cite: U.S., S. Ct., L. Ed., and the early reporters (Dallas to Wallace).</p>
+<p><b>Citations.</b> CourtListener’s citation map lists the opinions that cite one of these cases. The full text of each was read once, and a window was kept around every citation. A citation is a full cite matching a case’s first page, or a short cite (“410 U.S., at 153”) matching a case cited in full earlier in the same opinion. A reporter page shared by two cases is ignored.</p>
+<p><b>Rules.</b> The negative words must come right after the cite, with only its pin cite, parallel cites and year in between. Or they must come right before the case name that leads into the cite (“overruling <i>X v. Y</i>, …”). The case name must look like one: capitalised words joined only by small words such as “of” and “the”. “Declined to overrule” and “not overruled” do not count.</p>
+</div>
+<div>
+<p><b>Known gaps.</b></p>
+<ul>
+<li>References without a cite: “<i>Booth</i> and <i>Gathers</i> were wrongly decided and are overruled”.</li>
+<li><i>Id.</i> and <i>supra</i>.</li>
+<li>Implicit overruling.</li>
+<li>Statutory overrides that no opinion describes near a citation.</li>
+<li>Courts not in CourtListener.</li>
+</ul>
+<p><b>Known soft spots.</b> “Congress amended the statute to overrule <i>X</i>” is counted as strong, although it is really superseded by statute. A party’s or a dissent’s claim counts as a flag.</p>
+</div>
+</div>
+<footer class="rule" style="margin-top:28px;padding-top:16px">
+<p>Data: <a href="https://www.courtlistener.com/">CourtListener</a> bulk data from <a href="https://free.law/">Free Law Project</a> (snapshot 2026-09-30): opinion text, the citation map, citations, clusters and dockets. Case links from the <a href="http://scdb.wustl.edu/">Supreme Court Database</a> as carried in CourtListener. <b>This page is not legal advice and not a citator.</b></p>
+</footer>
+</div></section>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+let EMBED = false;
+const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+function goTo(el) {
+  if (!el) return;
+  if (EMBED) parent.postMessage({wnaScroll: Math.round(el.getBoundingClientRect().top + scrollY - document.querySelector('nav').offsetHeight - 8)}, '*');
+  else el.scrollIntoView({behavior: smooth()});
+}
+if (window.parent !== window) {
+  addEventListener('message', e => {
+    if (e.source !== parent || !e.data) return;
+    if (typeof e.data.wnaView === 'number' && EMBED) { navAt(e.data.wnaView); return; }
+    if (!e.data.wnaHost || EMBED) return;
+    EMBED = true;
+    document.documentElement.classList.add('embed');
+    let last = 0;
+    const send = () => { const h = Math.ceil(document.documentElement.scrollHeight); if (h !== last) { last = h; parent.postMessage({wnaHeight: h}, '*'); } };
+    let queued = false;
+    const soon = () => { if (!queued) { queued = true; setTimeout(() => { queued = false; send(); }, 60); } };
+    new ResizeObserver(soon).observe(document.body);
+    new MutationObserver(soon).observe(document.body, {childList: true, subtree: true, attributes: true});
+    addEventListener('load', send); addEventListener('resize', soon);
+    if (document.fonts) document.fonts.ready.then(send);
+    send();
+  });
+  const hello = () => parent.postMessage({wnaHello: 1}, '*');
+  hello(); addEventListener('load', hello);
+  document.querySelector('nav').addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (EMBED && a) { e.preventDefault(); goTo(document.getElementById(a.getAttribute('href').slice(1))); }
+  });
+}
+const NAV = document.querySelector('nav'), NAVL = [...NAV.querySelectorAll('a[href^="#"]')];
+function navAt(view) {
+  if (EMBED) { const max = document.documentElement.scrollHeight - NAV.offsetHeight; NAV.style.transform = `translateY(${Math.max(0, Math.min(view, max))}px)`; }
+  const line = view + NAV.offsetHeight + 40; let cur = null;
+  for (const a of NAVL) { const sec = document.getElementById(a.getAttribute('href').slice(1)); if (sec && sec.offsetTop <= line) cur = a; }
+  if (cur && cur.getAttribute('aria-current') !== 'true') { const w = cur.parentElement; if (w.scrollWidth > w.clientWidth) w.scrollLeft = cur.offsetLeft - 16; }
+  for (const a of NAVL) a.setAttribute('aria-current', a === cur ? 'true' : 'false');
+}
+addEventListener('scroll', () => { if (!EMBED) navAt(scrollY); }, {passive: true});
+
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n == null ? '–' : Number(n).toLocaleString('en-US');
+const TYPES = {'020lead': 'majority', '010combined': '', '015unamimous': 'unanimous', '025plurality': 'plurality', '030concurrence': 'concurrence', '035concurrenceinpart': 'concurrence in part', '040dissent': 'dissent', '050addendum': 'addendum', '060remittitur': 'remittitur', '070rehearing': 'rehearing', '080onthemerits': 'on the merits', '090trialcourt': 'trial court'};
+const STRATA = {strong_after: 'Strong, wording after the cite (“…, overruled by”)', strong_before: 'Strong, wording before the case name (“overruling X”)', limiting: 'Limiting'};
+let IX, BY = {}, YEARS = {};
+
+function caseRow(c) {
+  return `<button class="hit" type="button" role="option" aria-selected="false" tabindex="-1" data-id="${esc(c.id)}"><i>${esc(c.n)}</i><span>${esc(c.c)} · ${c.y}${c.s ? ' · ' + c.s + ' strong' : ''}${c.l ? ' · ' + c.l + ' limiting' : ''}</span></button>`;
+}
+let OPEN_ID = null, ACTIVE = -1;
+function showHits(on) {
+  $('#hits').hidden = !on; $('#q').setAttribute('aria-expanded', String(on)); $('#browse').setAttribute('aria-expanded', String(on));
+  if (!on) { ACTIVE = -1; $('#q').removeAttribute('aria-activedescendant'); }
+}
+function setActive(i) {
+  const opts = [...$('#hits').querySelectorAll('.hit')]; if (!opts.length) return;
+  ACTIVE = (i + opts.length) % opts.length;
+  opts.forEach((o, k) => { o.id = 'opt' + k; o.setAttribute('aria-selected', String(k === ACTIVE)); });
+  $('#q').setAttribute('aria-activedescendant', 'opt' + ACTIVE);
+  opts[ACTIVE].scrollIntoView({block: 'nearest'});
+}
+function search(browse) {
+  const q = $('#q').value.trim().toLowerCase(), only = $('#onlyStrong').checked;
+  ACTIVE = -1;
+  if (q.length < 2 && !browse) { $('#hits').innerHTML = ''; $('#hitNote').textContent = ''; showHits(false); return; }
+  const all = IX.cases.filter(c => (!only || c.s) && (c.n + ' ' + c.c + ' ' + c.y).toLowerCase().includes(q)).sort((a, b) => b.s - a.s || b.l - a.l);
+  const r = browse ? all : all.slice(0, 50);
+  $('#hits').innerHTML = r.length ? r.map(caseRow).join('') : '<p class="small mute none">No flagged case matches. That does not mean the case is good law: it may have no flags, or be cited in forms this tool cannot read.</p>';
+  $('#hitNote').textContent = all.length > r.length ? `${fmt(all.length)} cases match; showing the ${r.length} most flagged. Type more to narrow.` : '';
+  showHits(true);
+}
+function closeCase() {
+  const id = OPEN_ID; OPEN_ID = null; $('#case').innerHTML = '';
+  $('#q').focus({preventScroll: true});
+  return id;
+}
+async function openCase(id) {
+  const c = BY[id]; if (!c) return;
+  showHits(false);
+  if (OPEN_ID === id && $('#case').innerHTML) {   // clicking the open case again retracts its list
+    const d = $('#case details.flags'); if (d) d.open = !d.open; return;
+  }
+  OPEN_ID = id;
+  const y = id.slice(0, 3) + "0";   // flags are bundled by decade (data/flags/d1890.json)
+  if (!YEARS[y]) YEARS[y] = await fetch(`data/flags/d${y}.json`).then(r => r.json());
+  const fl = (YEARS[y][id] || []).slice().sort((a, b) => (a.cls === b.cls ? 0 : a.cls === 'strong' ? -1 : 1) || String(a.d).localeCompare(String(b.d)));
+  const courts = IX.courts || {};
+  $('#case').innerHTML = `<div class="casehead"><h3><i>${esc(c.n)}</i></h3><span class="cite">${c.u ? `<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.c)}</a>` : esc(c.c)} · ${c.y}</span><button class="caseclose" type="button" id="caseClose" aria-label="Close ${esc(c.n)}">Close ✕</button></div>
+    <div class="kv"><div><b>${fmt(c.s)}</b><span>opinions with a strong flag${c.s !== c.sm ? ` (${c.s - c.sm} “on other grounds”)` : ''}</span></div>
+    <div><b>${fmt(c.l)}</b><span>opinions with a limiting flag</span></div><div><b>${fmt(c.k)}</b><span>courts giving a strong flag</span></div>
+    <div><b>${fmt(c.r)}</b><span>opinions citing it that were read</span></div></div>
+    <p class="warn small">Not a citator. Read the passages; check the case in a citator before relying on it.</p>
+    <details class="flags" open><summary><span class="when-open">Hide</span><span class="when-closed">Show</span> the ${fmt(fl.length)} flagging passage${fl.length === 1 ? '' : 's'} <span class="when">(strong first, then by date)</span></summary>
+    <ul class="cl">${fl.map(f => `<li><span class="y">${esc((f.d || '').slice(0, 4))}</span><div><span class="badge ${f.cls === 'strong' ? 'red' : ''}">${esc(f.cls)}: ${esc(f.w)}${f.og ? ' on other grounds' : ''}</span>
+      <span class="cn">${f.cl ? `<a href="https://www.courtlistener.com/?q=cluster_id%3A${f.cl}" target="_blank" rel="noopener">${esc(f.name || 'citing opinion')}</a>` : esc(f.name)}</span>
+      <span class="cite">${esc(courts[f.court] || f.court)}${f.d ? ' · ' + esc(f.d) : ''}${TYPES[f.t] ? ' · ' + TYPES[f.t] : ''}${f.st && f.st !== 'Published' ? ' · ' + esc(f.st) : ''}</span>
+      ${f.by ? `<span class="small mute"> · by ${esc(f.by)}</span>` : ''}<q>${esc(f.ev)}</q></div></li>`).join('')}</ul></details>`;
+  goTo($('#case'));
+}
+function render() {
+  const s = IX.stats, ch = IX.checks || {};
+  $('#fCites').textContent = fmt(s.citations);
+  $('#fStrong').textContent = fmt(s.strongCases);
+  $('#nFlagged').textContent = fmt(s.flagged);
+  const o = ch.overall;
+  $('#fPrec').textContent = o && o.n ? Math.round(100 * o.correct / o.n) + '%' : '–';
+  if (o && o.n) {
+    $('#precText').textContent = `${o.n} flags drawn at random (about equal numbers of each kind) and read in context. ${o.correct} were right: the passage gives that treatment to that case.`;
+    $('#precT tbody').innerHTML = Object.entries(ch.sample).map(([k, v]) => `<tr><td>${esc(STRATA[k] || k)}</td><td class="r">${v.n}</td><td class="r">${v.correct} (${Math.round(100 * v.correct / v.n)}%)</td></tr>`).join('');
+  }
+  const r = ch.recall;
+  $('#recallBox').innerHTML = r ? `<p>Of the ${r.matched} decisions on the <i>Constitution Annotated</i>’s list of overruled Supreme Court decisions that match a case here, <b>${r.flagged}</b> (${Math.round(100 * r.flagged / r.matched)}%) have at least one strong flag.</p>`
+    : `<p class="mute">The answer key for recall is the Library of Congress’s <i>Constitution Annotated</i> table of Supreme Court decisions overruled by later decisions. It has not been loaded yet, so recall is not reported. Until it is, treat the flags as a lead, never as a list.</p>`;
+  const top = IX.cases.filter(c => c.sm).sort((a, b) => b.sm - a.sm).slice(0, 15);
+  $('#topList').innerHTML = top.map(c => `<li><button type="button" data-id="${esc(c.id)}"><i>${esc(c.n)}</i></button> (${c.y}) <span class="mute">${c.sm} opinions, ${c.k} courts; first flagged ${c.f || '–'}</span></li>`).join('');
+  const rec = IX.recent.map(id => BY[id]).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 25);
+  $('#recentFrom').textContent = (new Date().getFullYear() - 2);
+  $('#recentList').innerHTML = rec.length ? rec.map(c => `<li><button type="button" data-id="${esc(c.id)}"><i>${esc(c.n)}</i></button> (${c.y}) <span class="mute">${c.s} opinion${c.s === 1 ? '' : 's'}; first ${c.f}</span></li>`).join('') : '<li class="mute">None.</li>';
+}
+fetch('data/index.json').then(r => r.json()).then(j => {
+  IX = j; for (const c of IX.cases) BY[c.id] = c;
+  render();
+  $('#q').addEventListener('input', search); $('#onlyStrong').addEventListener('input', search);
+  $('#q').addEventListener('focus', () => { if ($('#q').value.trim().length >= 2) search(); });
+  $('#q').addEventListener('keydown', e => {
+    const open = !$('#hits').hidden;
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (!open) search(); setActive(ACTIVE + 1); }
+    else if (e.key === 'ArrowUp' && open) { e.preventDefault(); setActive(ACTIVE - 1); }
+    else if (e.key === 'Enter' && open) {
+      const opts = $('#hits').querySelectorAll('.hit'), o = opts[ACTIVE >= 0 ? ACTIVE : 0];
+      if (o) { e.preventDefault(); openCase(o.dataset.id); }
+    } else if (e.key === 'Escape' && open) { e.preventDefault(); showHits(false); }
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.combo')) showHits(false); });
+  $('#browse').addEventListener('click', () => {
+    if (!$('#hits').hidden) { showHits(false); return; }
+    search(true); $('#hits').scrollTop = 0;
+    const n = $('#hits').querySelectorAll('.hit').length;
+    $('#hitNote').textContent = n ? `${fmt(n)} case${n === 1 ? '' : 's'} in the list${$('#q').value.trim() ? ' matching your search' : ''}, most flagged first.` : '';
+  });
+  $('#browse').addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'Escape') { e.preventDefault(); if (e.key === 'Escape') showHits(false); else { if ($('#hits').hidden) $('#browse').click(); $('#q').focus(); setActive(0); } } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#hits').hidden && OPEN_ID && $('#case').contains(document.activeElement)) closeCase(); });
+  document.body.addEventListener('click', e => {
+    if (e.target.closest('#caseClose')) { closeCase(); return; }
+    const b = e.target.closest('[data-id]'); if (b) openCase(b.dataset.id);
+  });
+}).catch(err => { $('#lookup .wrap').insertAdjacentHTML('beforeend', `<p class="warn">Could not load the data (${esc(err.message)}). Serve this folder over HTTP.</p>`); });
+}
+</script>
+</body>
+</html>
